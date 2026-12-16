@@ -330,7 +330,8 @@ const FILE_ARR: &[BpfFileDesc] = &[
     },
     BpfFileDesc {
         filename: "/system/etc/bpf/bpfRingbufProg.bpf",
-        critical: true,
+        // Test program skipped on user builds; ring buffers need kernel 5.8.
+        critical: false,
         skip_on_user: true,
         maps: &[MapDesc::new(GID_ROOT, PERM_GRW, "test_ringbuf")],
         progs: &[ProgDesc::new(GID_ROOT, "skfilter_ringbuf_test")],
